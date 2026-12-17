@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Школьный журнал</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--tx:#161a2b;--mut:#6b7185;--br:#e4e7f2;--ac:#4f46e5;--ac2:#7c3aed;--act:#fff;--soft:#eef0ff;
+--hi:#16a34a;--mid:#65a30d;--lo:#f59e0b;--bad:#ef4444;--sh:0 6px 24px rgba(40,50,110,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b25;--tx:#eceef6;--mut:#9aa1b6;--br:#2a2f3f;--ac:#818cf8;--ac2:#a78bfa;--act:#0f1117;--soft:#222645;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal;font-size:19px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);text-align:right}
+h2{font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0}
+.hero .mut{color:rgba(255,255,255,.8)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.15}.stat span{font-size:12px;opacity:.85}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:13px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 8px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,input,select{font:inherit;color:var(--tx)}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 4px 2px}
+input{width:100%;padding:11px 13px;border:1px solid var(--br);border-radius:12px;background:var(--bg);margin-bottom:10px;outline:none}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--soft)}
+button{padding:10px 15px;border:1px solid var(--br);border-radius:12px;background:var(--card);cursor:pointer}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:700}
+button.w{width:100%}
+.msg{color:var(--bad);min-height:1.2em;font-size:14px;margin:0 0 8px}
+.ok{color:var(--hi)}
+.mut{color:var(--mut);font-size:14px}
+.warn{background:#fff7e0;color:#7a5200;border-color:#f6d98b}
+@media(prefers-color-scheme:dark){.warn{background:#3a2f10;color:#f3d489;border-color:#5b4a1b}}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.row{padding:14px 0;border-top:1px solid var(--br)}.row:first-child{border-top:0;padding-top:0}.row:last-child{padding-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;color:#fff;font-weight:700;font-size:14px}
+.chip small{font-weight:500;opacity:.92;font-size:11px}
+.chip button{padding:0 2px;border:0;background:none;color:#fff;font-weight:700;border-radius:6px}
+.hi{background:var(--hi)}.mid{background:var(--mid)}.lo{background:var(--lo)}.bad{background:var(--bad)}
+.avg{font-weight:800;font-size:18px;min-width:52px;text-align:center;padding:4px 10px;border-radius:10px;background:var(--soft);color:var(--ac)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:left;padding:0 8px 8px}
+td{padding:11px 8px;border-top:1px solid var(--br);vertical-align:middle}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+td b{font-weight:700}
+details{border-top:1px solid var(--br);padding:10px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.h{display:flex;justify-content:space-between;gap:8px;padding:8px 0 0;font-size:14px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--soft);color:var(--ac);margin-right:6px}
+.sheetbg{position:fixed;inset:0;background:rgba(10,12,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:520px;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+@media(min-width:640px){.sheetbg{align-items:center}.sheet{border-radius:22px}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.grid button{padding:13px 0;font-weight:800;font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#161a2b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><i>📒</i>Школьный журнал</div><div class="who" id="who"></div></header>
+<div id="app"></div>
+</div>
+<div id="sheet"></div>
+<script>
+var KINDS={current:"Текущая",sor:"СОР",soch:"СОЧ"};
+var SUBJECTS=["Математика","Алгебра","Геометрия","Русский язык","Литература","Казахский язык","Английский язык","Физика","Химия","Биология","География","История","Информатика","Физкультура","Музыка","ИЗО"];
+var cur=null,token=localStorage.getItem("gb_token")||"",students=[],grades=[];
+var mode="login",role="student",tab="journal",q="",pendingDel=null,sheet=null,kind="current",draft={score:"",max:"",title:""};
+
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function sc(g){return g.score!=null?g.score:g.value}
+function mx(g){return g.max||5}
+function k(g){return g.kind||"current"}
+function ten(g){return sc(g)/mx(g)*10}
+function avg(a){return a.length?(a.reduce(function(s,g){return s+ten(g)},0)/a.length).toFixed(1):"—"}
+function cls(g){var r=sc(g)/mx(g);return r>=.8?"hi":r>=.6?"mid":r>=.4?"lo":"bad"}
+function avgCls(a){if(!a.length)return"";var v=a.reduce(function(s,g){return s+ten(g)},0)/a.length/10;return v>=.8?"hi":v>=.6?"mid":v>=.4?"lo":"bad"}
+function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
+function api(method,path,body){
+  return fetch(path,{method:method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:body?JSON.stringify(body):undefined})
+   .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Ошибка");return d})});
+}
+function load(){
+  if(!token){cur=null;return Promise.resolve()}
+  return api("GET","/api/me").then(function(u){
+    cur=u;
+    var jobs=[api("GET","/api/grades").then(function(g){grades=g})];
+    if(u.role==="teacher")jobs.push(api("GET","/api/students").then(function(s){students=s}));
+    return Promise.all(jobs);
+  }).catch(function(){token="";cur=null;localStorage.removeItem("gb_token")});
+}
+function refresh(){var y=window.scrollY;return load().then(function(){render();window.scrollTo(0,y)})}
+
+function chip(g,del){
+  var label=k(g)==="current"&&mx(g)===10?sc(g):sc(g)+"/"+mx(g);
+  var tag=k(g)==="current"?"":KINDS[k(g)];
+  return '<span class="chip '+cls(g)+'">'+(tag?'<small>'+tag+'</small>':'')+label+(del?'<button data-del="'+esc(g.id)+'" title="Удалить">'+(pendingDel===g.id?"точно?":"×")+'</button>':'')+'</span>';
+}
+
+function render(){
+  $("who").innerHTML=cur?'<span>'+esc(cur.name+" "+cur.surname)+'<br>'+(cur.role==="teacher"?"учитель"+(cur.subject?" · "+esc(cur.subject):""):"ученик")+'</span><button id="out">Выйти</button>':"";
+  if(cur)$("out").onclick=function(){api("POST","/api/logout").catch(function(){}).then(function(){token="";localStorage.removeItem("gb_token");cur=null;tab="journal";render()})};
+  $("app").innerHTML=!cur?authView():cur.role==="teacher"?teacherView():studentView();
+  bind();
+}
+
+function subjList(){return '<datalist id="sl">'+SUBJECTS.map(function(x){return '<option value="'+x+'">'}).join("")+'</datalist>'}
+function authView(){
+  return '<div class="card"><div class="seg"><button data-m="login" class="'+(mode==="login"?"on":"")+'">Вход</button><button data-m="reg" class="'+(mode==="reg"?"on":"")+'">Регистрация</button></div>'
+  +'<div class="seg"><button data-r="student" class="'+(role==="student"?"on":"")+'">Я ученик</button><button data-r="teacher" class="'+(role==="teacher"?"on":"")+'">Я учитель</button></div>'
+  +'<input id="fn" placeholder="Имя" autocomplete="given-name"><input id="ln" placeholder="Фамилия" autocomplete="family-name">'
+  +'<input id="pw" type="password" placeholder="Пароль (минимум 4 символа)" autocomplete="off">'
+  +(mode==="reg"&&role==="teacher"?'<input id="code" placeholder="Код учителя"><input id="subj" list="sl" placeholder="Ваш предмет (например, Математика)">'+subjList():'')
+  +'<p class="msg" id="msg"></p><button class="p w" id="go">'+(mode==="reg"?"Зарегистрироваться":"Войти")+'</button></div>';
+}
+
+function teacherView(){
+  var h="";
+  var seg='<div class="seg"><button data-t="journal" class="'+(tab==="journal"?"on":"")+'">Журнал</button><button data-t="settings" class="'+(tab==="settings"?"on":"")+'">Настройки</button></div>';
+  if(!cur.subject){
+    return seg+'<div class="card warn"><b>Выберите свой предмет</b><p class="mut" style="color:inherit">Оценки можно ставить только по своему предмету. Укажите его в настройках.</p></div>'+(tab==="settings"?settingsCard():'<button class="p w" data-t="settings">Открыть настройки</button>');
+  }
+  if(tab==="settings")return seg+settingsCard();
+  var mine=grades.filter(function(g){return g.subject===cur.subject});
+  var st=students.slice().sort(function(a,b){return (a.surname+a.name).localeCompare(b.surname+b.name,"ru")});
+  h+=seg+'<div class="card hero"><div class="mut">Ваш предмет</div><div style="font-size:24px;font-weight:800">'+esc(cur.subject)+'</div>'
+  +'<div class="stats"><div class="stat"><b>'+st.length+'</b><span>учеников</span></div><div class="stat"><b>'+mine.length+'</b><span>оценок</span></div><div class="stat"><b>'+avg(mine)+'</b><span>средний балл</span></div></div></div>';
+  h+='<input id="q" placeholder="🔍 Поиск ученика" value="'+esc(q)+'"><div class="card" id="list">';
+  if(!st.length)h+='<p class="mut">Пока нет зарегистрированных учеников.</p>';
+  st.forEach(function(x){
+    var gs=grades.filter(function(g){return g.sid===x.id&&(g.subject===cur.subject||g.tid===cur.id)});
+    var own=gs.filter(function(g){return g.subject===cur.subject});
+    var nm=x.surname+" "+x.name;
+    h+='<div class="row" data-name="'+esc(nm.toLowerCase())+'"><div class="top"><b>'+esc(nm)+'</b><span style="display:flex;gap:8px;align-items:center"><span class="avg '+avgCls(own)+'" style="'+(own.length?"color:#fff;background:var(--"+avgCls(own)+")":"")+'">'+avg(own)+'</span><button class="p" data-add="'+esc(x.id)+'">+ Балл</button></span></div>'
+    +'<div class="chips">'+(gs.map(function(g){return chip(g,g.tid===cur.id)}).join("")||'<span class="mut">Оценок нет</span>')+'</div></div>';
+  });
+  return h+'</div>';
+}
+function settingsCard(){
+  return '<div class="card"><h2>Настройки учителя</h2><label>Мой предмет</label><input id="setsubj" list="sl" value="'+esc(cur.subject)+'" placeholder="Например, Математика">'+subjList()
+  +'<p class="mut">Оценки ставятся только по этому предмету. Смена предмета не меняет уже выставленные оценки. Удалять можно только свои оценки.</p>'
+  +'<p class="msg" id="msg"></p><button class="p w" id="savesubj">Сохранить предмет</button></div>';
+}
+
+function studentView(){
+  var by={};
+  grades.forEach(function(g){(by[g.subject]=by[g.subject]||[]).push(g)});
+  var subs=Object.keys(by).sort(function(a,b){return a.localeCompare(b,"ru")});
+  var h='<div class="card hero"><div class="mut">Общий средний балл (из 10)</div><div style="font-size:36px;font-weight:800">'+avg(grades)+'</div>'
+  +'<div class="stats"><div class="stat"><b>'+subs.length+'</b><span>предметов</span></div><div class="stat"><b>'+grades.length+'</b><span>оценок</span></div><div class="stat"><b>'+grades.filter(function(g){return k(g)!=="current"}).length+'</b><span>СОР / СОЧ</span></div></div></div>';
+  if(!grades.length)return h+'<div class="card"><p class="mut">Учитель пока не выставил оценок.</p><button id="rf">Обновить</button></div>';
+  h+='<div class="card"><h2>Успеваемость по предметам</h2><table><tr><th>Предмет</th><th>Баллы</th><th>Средний балл</th></tr>';
+  subs.forEach(function(s){
+    var a=by[s];
+    h+='<tr><td><b>'+esc(s)+'</b></td><td><div class="chips" style="margin:0">'+a.map(function(g){return chip(g,false)}).join("")+'</div></td><td><span class="avg" style="color:#fff;background:var(--'+avgCls(a)+')">'+avg(a)+'</span></td></tr>';
+  });
+  h+='</table></div><div class="card"><h2>История оценок</h2>';
+  subs.forEach(function(s){
+    var a=by[s].slice().sort(function(x,y){return (y.date||"").localeCompare(x.date||"")});
+    h+='<details><summary><span>'+esc(s)+'</span><span class="mut">Средний: '+avg(a)+'</span></summary>'
+    +a.map(function(g){return '<div class="h"><span><span class="tag">'+KINDS[k(g)]+'</span>'+esc(g.title||"")+' <span class="mut">'+esc(g.date||"")+(g.teacher?" · "+esc(g.teacher):"")+'</span></span>'+chip(g,false)+'</div>'}).join("")+'</details>';
+  });
+  return h+'<div style="margin-top:12px"><button id="rf">Обновить</button></div></div>';
+}
+
+function sheetView(){
+  var s=students.filter(function(x){return x.id===sheet})[0];
+  if(!s){return ""}
+  var h='<div class="sheetbg" id="bg"><div class="sheet"><div class="top"><h2 style="margin:0">'+esc(s.surname+" "+s.name)+'</h2><button id="close">✕</button></div><p class="mut">'+esc(cur.subject)+'</p>'
+  +'<div class="seg">'+Object.keys(KINDS).map(function(x){return '<button data-k="'+x+'" class="'+(kind===x?"on":"")+'">'+KINDS[x]+'</button>'}).join("")+'</div>';
+  if(kind==="current"){
+    h+='<label>Нажмите балл (из 10)</label><div class="grid">'+[1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button data-v="'+v+'">'+v+'</button>'}).join("")+'</div>';
+  }else{
+    h+='<div class="two"><div><label>Набрано</label><input id="d_score" type="number" inputmode="decimal" min="0" value="'+esc(draft.score)+'" placeholder="0"></div><div><label>Макс. балл</label><input id="d_max" type="number" inputmode="numeric" min="1" max="100" value="'+esc(draft.max)+'" placeholder="20"></div></div>';
+  }
+  h+='<label>Тема / комментарий (необязательно)</label><input id="d_title" maxlength="40" value="'+esc(draft.title)+'" placeholder="Например, Квадратные уравнения">'
+  +'<p class="msg" id="smsg"></p>'+(kind==="current"?'':'<button class="p w" id="savegrade">Сохранить '+KINDS[kind]+'</button>')+'</div></div>';
+  return h;
+}
+function renderSheet(){$("sheet").innerHTML=sheet?sheetView():"";bindSheet()}
+function readDraft(){
+  if($("d_score"))draft.score=$("d_score").value;
+  if($("d_max"))draft.max=$("d_max").value;
+  if($("d_title"))draft.title=$("d_title").value;
+}
+function postGrade(body){
+  api("POST","/api/grades",body).then(function(){
+    sheet=null;draft={score:"",max:"",title:""};renderSheet();toast("Оценка сохранена");return refresh();
+  }).catch(function(e){if($("smsg"))$("smsg").textContent=e.message});
+}
+function bindSheet(){
+  if(!sheet)return;
+  $("close").onclick=function(){sheet=null;renderSheet()};
+  $("bg").onclick=function(e){if(e.target===$("bg")){sheet=null;renderSheet()}};
+  document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){readDraft();kind=b.dataset.k;renderSheet()}});
+  document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){readDraft();postGrade({sid:sheet,kind:"current",score:+b.dataset.v,title:draft.title})}});
+  if($("savegrade"))$("savegrade").onclick=function(){readDraft();
+    if(draft.score===""||draft.max===""){$("smsg").textContent="Заполните оба поля: набрано и максимум.";return}
+    postGrade({sid:sheet,kind:kind,score:+draft.score,max:+draft.max,title:draft.title})};
+}
+
+function bind(){
+  document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){mode=b.dataset.m;render()}});
+  document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){role=b.dataset.r;render()}});
+  document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){tab=b.dataset.t;render()}});
+  if($("go"))$("go").onclick=auth;
+  ["fn","ln","pw","code","subj"].forEach(function(i){if($(i)&&$("go"))$(i).onkeydown=function(e){if(e.key==="Enter")auth()}});
+  if($("rf"))$("rf").onclick=refresh;
+  if(cur&&cur.role==="teacher"){
+    if($("savesubj"))$("savesubj").onclick=function(){
+      api("POST","/api/settings",{subject:$("setsubj").value}).then(function(){toast("Предмет сохранён");tab="journal";return refresh()}).catch(function(e){$("msg").textContent=e.message});
+    };
+    if($("q")){
+      var f=function(){var v=q.toLowerCase().trim();document.querySelectorAll("#list .row").forEach(function(r){r.style.display=r.dataset.name.indexOf(v)>-1?"":"none"})};
+      $("q").oninput=function(){q=this.value;f()};f();
+    }
+    document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){sheet=b.dataset.add;kind="current";renderSheet()}});
+    document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+      var id=b.dataset.del;
+      if(pendingDel===id){pendingDel=null;api("DELETE","/api/grades/"+id).then(refresh).catch(function(e){toast(e.message)})}else{pendingDel=id;render()}
+    }});
+  }
+}
+function auth(){
+  var m=$("msg"),body={role:role,name:$("fn").value,surname:$("ln").value,password:$("pw").value};
+  if($("code"))body.code=$("code").value;
+  if($("subj"))body.subject=$("subj").value;
+  api("POST",mode==="reg"?"/api/register":"/api/login",body).then(function(d){
+    token=d.token;localStorage.setItem("gb_token",token);return refresh();
+  }).catch(function(e){m.textContent=e.message});
+}
+load().then(render);
+</script>
+</body>
+</html>
