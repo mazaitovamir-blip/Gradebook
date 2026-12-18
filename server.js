@@ -62,6 +62,7 @@ function readBody(req) {
 }
 const pub = u => ({ id: u.id, role: u.role, name: u.name, surname: u.surname, subject: u.subject || '' });
 const clean = s => String(s || '').trim().slice(0, 40);
+const note = s => String(s || '').trim().slice(0, 200);
 async function startSession(user) {
   const token = crypto.randomBytes(24).toString('hex');
   db.sessions[token] = user.id;
@@ -149,7 +150,7 @@ const server = http.createServer(async (req, res) => {
       if (!db.users.some(u => u.id === body.sid && u.role === 'student')) return send(res, 400, { error: 'Ученик не найден' });
       const g = {
         id: crypto.randomUUID(), sid: body.sid, subject: user.subject, kind, score, max, value: score,
-        title: clean(body.title), date: new Date().toISOString().slice(0, 10),
+        title: note(body.title), date: new Date().toISOString().slice(0, 10),
         tid: user.id, teacher: user.surname + ' ' + user.name[0] + '.'
       };
       db.grades.push(g); await save();
